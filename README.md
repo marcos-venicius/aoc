@@ -17,6 +17,7 @@
 
 | Year | Calendar | Stars | Days | Languages |
 | ---- | -------- | ----: | ---: | --------- |
+| [2026](#2026) | 🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 2 | 1 | Python |
 | [2025](#2025) | 🟩🟩🟩🟩🟩🟩🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 16 | 8 | Go · Odin · Python |
 | [2024](#2024) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 30 | 16 | C · C3 · Elixir · Go · Python · Zig |
 | [2023](#2023) | 🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 4 | 2 | MCA · Python |
@@ -28,13 +29,22 @@
 | [2017](#2017) | 🟩🟩🟩🟩🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 12 | 6 | Go · MCA · Python |
 | [2016](#2016) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 20 | 11 | Go · MCA · Python |
 | [2015](#2015) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 33 | 17 | Go · MCA · Python · Zig |
-| **Total** | | **⭐ 151** | **78** | |
+| **Total** | | **⭐ 153** | **79** | |
 
 <sub>🟩 both stars · 🟨 one star / in progress · ⬛ not solved yet</sub>
 
-## 2025
+## 2026
 
-⭐ 16 · 8 days · [↗ adventofcode.com/2025](https://adventofcode.com/2025)
+⭐ 2 · 1 days · [↗ adventofcode.com/2026](https://adventofcode.com/2026)
+
+| Day | Puzzle | Stars | Languages | AoC |
+| --: | ------ | :---: | --------- | :-: |
+| [01](./2026/01) | Dusty Shed | ⭐⭐ | [Python](./2026/01/python) | [↗](https://adventofcode.com/2026/day/1) |
+
+<details>
+<summary><b>2025</b> · ⭐ 16 · 8 days</summary>
+
+[↗ adventofcode.com/2025](https://adventofcode.com/2025)
 
 | Day | Puzzle | Stars | Languages | AoC |
 | --: | ------ | :---: | --------- | :-: |
@@ -46,6 +56,8 @@
 | [06](./2025/06) | Trash Compactor | ⭐⭐ | [Python](./2025/06/python) | [↗](https://adventofcode.com/2025/day/6) |
 | [07](./2025/07) | Laboratories | ⭐⭐ | [Go](./2025/07/go) | [↗](https://adventofcode.com/2025/day/7) |
 | [08](./2025/08) | Playground | ⭐⭐ | [Python](./2025/08/python) | [↗](https://adventofcode.com/2025/day/8) |
+
+</details>
 
 <details>
 <summary><b>2024</b> · ⭐ 30 · 16 days</summary>

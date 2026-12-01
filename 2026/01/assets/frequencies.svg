@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Frequencies of the numbers in the example, sorted by count</title>
+  <desc id="d">The 21 example numbers are counted and sorted by how often they appear. Part 1 multiplies the three most frequent values (57, 43, 76); part 2 multiplies the three least frequent (55, 45, 78).</desc>
+  <rect x="1" y="1" width="958" height="428" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="40" y="44" font-size="18" font-weight="700" fill="#e6edf3">Count, then sort by count</text>
+    <text x="40" y="70" font-size="14" fill="#8b949e">Counter(...) → sorted by occurrences · part 2 = the first three values · part 1 = the last three values</text>
+
+    <!-- count axis -->
+    <g font-size="12" fill="#8b949e" text-anchor="end">
+      <text x="108" y="304">0</text>
+      <text x="108" y="214">3</text>
+      <text x="108" y="124">6</text>
+    </g>
+    <text x="64" y="104" font-size="12" fill="#8b949e">count</text>
+    <g stroke="#21262d" stroke-width="1">
+      <line x1="120" y1="120" x2="880" y2="120"/>
+      <line x1="120" y1="150" x2="880" y2="150"/>
+      <line x1="120" y1="180" x2="880" y2="180"/>
+      <line x1="120" y1="210" x2="880" y2="210"/>
+      <line x1="120" y1="240" x2="880" y2="240"/>
+      <line x1="120" y1="270" x2="880" y2="270"/>
+    </g>
+    <line x1="120" y1="300" x2="880" y2="300" stroke="#30363d" stroke-width="2"/>
+
+    <!-- bars: 30px per occurrence -->
+    <g opacity="0.9">
+      <rect x="150" y="270" width="80" height="30"  rx="4" fill="#58a6ff"/>
+      <rect x="270" y="240" width="80" height="60"  rx="4" fill="#58a6ff"/>
+      <rect x="390" y="210" width="80" height="90"  rx="4" fill="#58a6ff"/>
+      <rect x="530" y="180" width="80" height="120" rx="4" fill="#3fb950"/>
+      <rect x="650" y="150" width="80" height="150" rx="4" fill="#3fb950"/>
+      <rect x="770" y="120" width="80" height="180" rx="4" fill="#3fb950"/>
+    </g>
+    <g font-size="14" fill="#e6edf3" text-anchor="middle">
+      <text x="190" y="262">×1</text>
+      <text x="310" y="232">×2</text>
+      <text x="430" y="202">×3</text>
+      <text x="570" y="172">×4</text>
+      <text x="690" y="142">×5</text>
+      <text x="810" y="112">×6</text>
+    </g>
+
+    <!-- values and positions in the sorted list -->
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <text x="190" y="328" fill="#58a6ff">55</text>
+      <text x="310" y="328" fill="#58a6ff">45</text>
+      <text x="430" y="328" fill="#58a6ff">78</text>
+      <text x="570" y="328" fill="#3fb950">76</text>
+      <text x="690" y="328" fill="#3fb950">43</text>
+      <text x="810" y="328" fill="#3fb950">57</text>
+    </g>
+    <g font-size="12" fill="#8b949e" text-anchor="middle">
+      <text x="190" y="348">data[0]</text>
+      <text x="310" y="348">data[1]</text>
+      <text x="430" y="348">data[2]</text>
+      <text x="570" y="348">data[-3]</text>
+      <text x="690" y="348">data[-2]</text>
+      <text x="810" y="348">data[-1]</text>
+    </g>
+
+    <!-- group brackets -->
+    <path d="M150 362 V370 H470 V362" fill="none" stroke="#58a6ff" stroke-width="2"/>
+    <path d="M530 362 V370 H850 V362" fill="none" stroke="#3fb950" stroke-width="2"/>
+    <g font-size="15" fill="#f2cc60" text-anchor="middle">
+      <text x="310" y="400">⭐ 2 · 55 × 45 × 78 = 193050</text>
+      <text x="690" y="400">⭐ 1 · 57 × 43 × 76 = 186276</text>
+    </g>
+  </g>
+</svg>
