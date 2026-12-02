@@ -18,16 +18,13 @@ Both parts are about how often each number shows up: one part looks at the most 
 
 ## 💡 The idea
 
-Both parts come from the same **frequency table**:
+Both parts come from the same **frequency table**: how many times each value shows up.
+Part 1 takes the three values with the highest counts, part 2 the three with the lowest counts, and each part multiplies those three values.
 
-1. Read the whole file, split it on whitespace and turn every piece into an `int`.
-2. Count the occurrences of each value with `collections.Counter`.
-3. Sort the `(value, count)` pairs by count, from the rarest to the most common.
+The two languages build and read that table in different ways:
 
-After that, each part is just a slice of the sorted list:
-
-- **Part 1** multiplies the values of the last three pairs (`data[-1]`, `data[-2]`, `data[-3]`).
-- **Part 2** multiplies the values of the first three pairs (`data[0]`, `data[1]`, `data[2]`).
+- **Python** reads the whole file, splits it on whitespace, turns every piece into an `int`, counts the values with `collections.Counter` and sorts the `(value, count)` pairs by count, from the rarest to the most common. Part 1 multiplies the values of the last three pairs (`data[-1]`, `data[-2]`, `data[-3]`) and part 2 the values of the first three (`data[0]`, `data[1]`, `data[2]`).
+- **C** reads the whole file into a buffer, parses the digits of each line into an array of `int`s, and uses every number as an index into a fixed `counter[1000]` array, incrementing that slot. Nothing is sorted: `most_common` and `least_common` scan the 1000 slots, skip the empty ones, and return the index with the highest (or lowest) count. Each one is called three times, passing the indices already picked so that they are skipped.
 
 On the example (`test.txt`, 21 numbers), the six distinct values appear between 1 and 6 times:
 
@@ -40,6 +37,7 @@ On the example (`test.txt`, 21 numbers), the six distinct values appear between 
 | Language | Highlights |
 | -------- | ---------- |
 | [Python](./python) | A single script with no functions: one line parses, counts and sorts the input, and two lines compute the products. The input file is chosen with a walrus assignment: `test.txt` by default, `input.txt` when `run` is passed. |
+| [C](./c) | No sorting: the values index a static `int counter[1000]`, and the top and bottom three are found with repeated linear scans over it. The file is loaded with `fseek`/`ftell`/`fread`, and the input file is picked at compile time with a `#define TEST` switch. |
 
 ```python
 data = sorted(Counter(list(map(int, open(INPUT, 'r').read().strip().split()))).items(), key=lambda x: x[1])
@@ -48,20 +46,41 @@ part_one = data[-1][0] * data[-2][0] * data[-3][0]
 part_two = data[0][0] * data[1][0] * data[2][0]
 ```
 
+```c
+for (size_t i = 0; i < numbers_size; i++) counter[numbers[i]]++;
+
+int a = most_common(-1, -1);
+int b = most_common(a, -1);
+int c = most_common(a, b);
+
+int x = least_common(-1, -1);
+int y = least_common(x, -1);
+int z = least_common(x, y);
+```
+
 ## ⏱️ Complexity
 
-With `n` numbers in the input and `u` distinct values:
+With `n` numbers in the input, `u` distinct values and `K = 1000` counter slots in C:
 
 | | Time | Memory |
 | - | :--: | :----: |
-| Both parts | `O(n + u log u)` | `O(n)` |
+| Python | `O(n + u log u)` | `O(n)` |
+| C | `O(n + K)` (six scans of the `K` slots) | `O(n + K)` |
 
 ## ▶️ Running
 
-The script reads `./test.txt` from the current directory, or `./input.txt` when `run` is passed as an argument.
+**Python** reads `./test.txt` from the current directory, or `./input.txt` when `run` is passed as an argument.
 
 ```bash
 cd python
 python3 main.py        # example (test.txt)
 python3 main.py run    # real input (input.txt)
+```
+
+**C** takes no arguments: it reads `./input.txt` from the current directory, because `main.c` has `#define TEST 0`. Change it to `#define TEST 1` to read `./test.txt` instead.
+
+```bash
+cd c
+cc main.c -o main
+./main                 # real input (input.txt)
 ```

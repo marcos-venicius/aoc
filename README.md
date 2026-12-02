@@ -17,7 +17,7 @@
 
 | Year | Calendar | Stars | Days | Languages |
 | ---- | -------- | ----: | ---: | --------- |
-| [2026](#2026) | 🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 2 | 1 | Python |
+| [2026](#2026) | 🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 2 | 1 | C · Python |
 | [2025](#2025) | 🟩🟩🟩🟩🟩🟩🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 16 | 8 | Go · Odin · Python |
 | [2024](#2024) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 30 | 16 | C · C3 · Elixir · Go · Python · Zig |
 | [2023](#2023) | 🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 4 | 2 | MCA · Python |
@@ -39,7 +39,7 @@
 
 | Day | Puzzle | Stars | Languages | AoC |
 | --: | ------ | :---: | --------- | :-: |
-| [01](./2026/01) | Dusty Shed | ⭐⭐ | [Python](./2026/01/python) | [↗](https://adventofcode.com/2026/day/1) |
+| [01](./2026/01) | Dusty Shed | ⭐⭐ | [C](./2026/01/c) · [Python](./2026/01/python) | [↗](https://adventofcode.com/2026/day/1) |
 
 <details>
 <summary><b>2025</b> · ⭐ 16 · 8 days</summary>
