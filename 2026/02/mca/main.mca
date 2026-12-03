@@ -1,0 +1,15 @@
+#!/usr/bin/env mca
+
+const str, io, math = [import('string'), import('io'), import('math')]
+
+const INPUT = if (TEST_MODE = !('run' in args())) './test.txt' else './input.txt'
+
+const COLORS = 'roygbv'
+const MAP = reduce(str.split(COLORS, ''), \(m, c) -> { m[c] = math.mod(index_of(COLORS, c) - 1, len(COLORS)) + 1; m }, {})
+const data = str.split(str.trim(io.read_entire_file(INPUT)), '')
+
+find = \(lst) -> sum(map(zip(concat([COLORS[0]], lst), lst), \(p) -> math.mod(index_of(COLORS, p[1]) - index_of(COLORS, p[0]) - 1, len(COLORS)) + 1))
+
+println('P1:', find(data))
+println('P2:', find(sort(data, key: \(c) -> MAP[c], reverse: true)))
+
