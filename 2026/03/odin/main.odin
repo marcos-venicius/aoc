@@ -1,33 +1,81 @@
 package main
 
 import "core:os"
-import "core:math"
 import "core:fmt"
 import "core:strings"
 import rl "vendor:raylib"
 
 W :: 420
 H :: 420
-R_W :: 16
-R_H :: 16
+R_W :: 24
+R_H :: 24
+LINE_COLORS := []rl.Color{rl.WHITE, rl.SKYBLUE, rl.YELLOW, rl.GREEN, rl.RED, rl.ORANGE}
+CIRCLE_RADIUS :: 4
 
 Pos :: struct {
 	x: int,
 	y: int
 }
 
-is_square :: proc(points: [dynamic]Pos) -> bool {
-	a := points[0]
-	b := points[1]
-	c := points[2]
-	d := points[3]
+Mode :: enum {
+	STALE,
+	SELECTED,
+	ANIM
+}
 
-	dst_ab := math.pow(f32(a.x - b.x), 2.0) + math.pow(f32(a.y - b.y), 2.0)
-	dst_bc := math.pow(f32(b.x - c.x), 2.0) + math.pow(f32(b.y - c.y), 2.0)
-	dst_cd := math.pow(f32(c.x - d.x), 2.0) + math.pow(f32(c.y - d.y), 2.0)
-	dst_da := math.pow(f32(d.x - a.x), 2.0) + math.pow(f32(d.y - a.y), 2.0)
+State :: enum {
+	STALE,
+	FOUND,
+	NOT_FOUND
+}
 
-	return dst_ab == dst_bc && dst_bc == dst_cd && dst_cd == dst_da
+get_next_vertice :: proc(a, b: Pos) -> Pos {
+	x := a.x - b.x
+	y := a.y - b.y
+
+	return Pos{
+		x = b.x + y,
+		y = b.y - x
+	}
+}
+
+is_filled :: proc(board: ^[]string, pos: Pos) -> bool {
+	if pos.x < 0 || pos.x >= len(board[0]) do return false
+	if pos.y < 0 || pos.y >= len(board) do return false
+	return board[pos.y][pos.x] == '#'
+}
+
+cell_center :: proc(p: Pos, l_gap, t_gap: int) -> rl.Vector2 {
+	return rl.Vector2{
+		f32(l_gap + p.x * R_W + R_W / 2),
+		f32(t_gap + p.y * R_H + R_H / 2),
+	}
+}
+
+find_squares_from_pos :: proc(board: ^[]string, pos: Pos) -> [dynamic][4]Pos {
+	squares : [dynamic][4]Pos
+
+	if !is_filled(board, pos) do return squares
+
+	for y in 0..<len(board) {
+		for x in 0..<len(board[0]) {
+			if (pos.x == x && pos.y == y) || board[y][x] != '#' do continue
+
+			b := Pos { x, y }
+
+			c := get_next_vertice(pos, b)
+
+			if !is_filled(board, c) do continue
+
+			d := get_next_vertice(b, c)
+
+			if !is_filled(board, d) do continue
+
+			append(&squares, [4]Pos{pos, b, c, d})
+		}
+	}
+
+	return squares
 }
 
 main :: proc() {
@@ -52,16 +100,42 @@ main :: proc() {
 	L_GAP := W / 2 - int(b_w * R_W / 2)
 	T_GAP := H / 2 - int(b_h * R_H / 2)
 
-	selected : [dynamic]Pos
+	squares : [dynamic][4]Pos
+	mode : Mode = .STALE
+	state : State = .STALE
+	gx := 0
+	gy := 0
 
-	defer delete(selected)
+	time := rl.GetTime()
+
+	defer delete(squares)
 
 	for !rl.WindowShouldClose() {
-		if rl.IsKeyPressed(.C) {
-			clear(&selected)
+		if rl.IsKeyPressed(.Q) do break
+
+		if rl.IsKeyPressed(.A) {
+			gx = 0
+			gy = 0
+
+			mode = .ANIM if mode != .ANIM else .STALE
+			time = rl.GetTime()
+
+			if mode == .ANIM {
+				delete(squares)
+
+				squares = find_squares_from_pos(&board, Pos{ gx, gy })
+			} else {
+				clear(&squares)
+			}
 		}
 
-		if len(selected) < 4 && rl.IsMouseButtonPressed(.LEFT) {
+		if mode != .ANIM && rl.IsKeyPressed(.C) {
+			clear(&squares)
+			mode = .STALE
+			state = .STALE
+		}
+
+		if mode != .ANIM && rl.IsMouseButtonPressed(.LEFT) {
 			pos := rl.GetMousePosition()
 
 			outer:
@@ -79,7 +153,21 @@ main :: proc() {
 					}
 
 					if rl.CheckCollisionPointRec(pos, box) {
-						append(&selected, Pos{ x = x, y = y })
+						gx = x
+						gy = y
+						mode = .SELECTED
+
+						delete(squares)
+
+						squares = find_squares_from_pos(&board, Pos{ x, y })
+
+						if len(squares) == 0 {
+							state = .NOT_FOUND
+						} else {
+							state = .FOUND
+						}
+
+						time = rl.GetTime()
 
 						break outer
 					}
@@ -87,72 +175,75 @@ main :: proc() {
 			}
 		}
 
-		rl.ClearBackground(rl.BLACK)
+		delta := rl.GetTime() - time
+
+		if ((mode == .ANIM && delta >= 0.3) || (mode != .ANIM && delta >= 2)) && (mode == .ANIM || state == .NOT_FOUND) {
+			state = .STALE
+
+			tx := 0
+			ty := 0
+
+			if mode == .ANIM {
+				if gx >= b_w - 1 {
+					tx = 0
+					ty = gy + 1
+				} else {
+					tx = gx + 1
+					ty = gy
+				}
+
+				if ty >= b_h {
+					mode = .STALE
+					clear(&squares)
+				} else {
+					gx = tx
+					gy = ty
+				}
+			}
+
+			if mode == .ANIM {
+				delete(squares)
+				squares = find_squares_from_pos(&board, Pos{ gx, gy })
+			}
+			
+			time = rl.GetTime()
+		}
 
 		rl.BeginDrawing()
+		rl.ClearBackground(rl.BLACK)
 
 		for y in 0..<b_h {
 			for x in 0..<b_w {
 				tx := i32(L_GAP + (x * R_W))
 				ty := i32(T_GAP + (y * R_H))
 
-				rl.DrawRectangle(tx - 1, ty - 1, R_W + 2, R_H + 2, rl.LIGHTGRAY)
+				color := rl.DARKGREEN if board[y][x] == '#' else rl.BROWN
 
-				if board[y][x] == '.' {
-					rl.DrawRectangle(tx, ty, R_W, R_H, rl.LIGHTGRAY)
-				} else if board[y][x] == '#' {
-					rl.DrawRectangle(tx, ty, R_W, R_H, rl.WHITE)
-				}
+				rl.DrawRectangle(tx, ty, R_W - 2, R_H - 2, color)
 			}
 		}
 
-		for i in 0..<len(selected) {
-			p := selected[i]
+		if mode == .ANIM || mode == .SELECTED {
+			c := cell_center(Pos{gx, gy}, L_GAP, T_GAP)
 
-			tx := i32(L_GAP + (p.x * R_W))
-			ty := i32(T_GAP + (p.y * R_H))
+			rl.DrawCircleV(c, CIRCLE_RADIUS, rl.GREEN)
+		}
 
-			color := rl.MAGENTA
+		for i in 0..<len(squares) {
+			square := squares[i]
 
-			rl.DrawRectangle(tx, ty, R_W, R_H, color)
+			for j in 0..<len(square) {
+				a := cell_center(square[j], L_GAP, T_GAP)
+				b := cell_center(square[(j + 1) % len(square)], L_GAP, T_GAP)
 
-			if i > 0 {
-				stx := i32(L_GAP + (selected[i - 1].x * R_W) + (R_W / 2))
-				sty := i32(T_GAP + (selected[i - 1].y * R_H) + (R_H / 2))
-				etx := i32(L_GAP + (p.x * R_W) + (R_W / 2))
-				ety := i32(T_GAP + (p.y * R_H) + (R_H / 2))
-
-				rl.DrawLine(
-					stx,
-					sty,
-					etx,
-					ety,
-					rl.MAGENTA
-				)
-			}
-
-			if i > 0 && len(selected) == 4 && i == len(selected) - 1 {
-				stx := i32(L_GAP + (p.x * R_W) + (R_W / 2))
-				sty := i32(T_GAP + (p.y * R_H) + (R_H / 2))
-				etx := i32(L_GAP + (selected[0].x * R_W) + (R_W / 2))
-				ety := i32(T_GAP + (selected[0].y * R_H) + (R_H / 2))
-
-				rl.DrawLine(
-					stx,
-					sty,
-					etx,
-					ety,
-					rl.MAGENTA
-				)
+				rl.DrawLineEx(a, b, 2, LINE_COLORS[i % len(LINE_COLORS)])
 			}
 		}
 
-		if len(selected) == 4 {
-			if is_square(selected) {
-				rl.DrawRectangle(W / 2 - R_W, H - R_H * 2, R_W, R_H, rl.GREEN)
-			} else {
-				rl.DrawRectangle(W / 2 - R_W, H - R_H * 2, R_W, R_H, rl.RED)
-			}
+		if state == .FOUND {
+			rl.DrawRectangle(0, H - R_H * 2, W, R_H, rl.GREEN)
+		} else if state == .NOT_FOUND {
+			rl.DrawRectangle(0, H - R_H * 2, W, R_H, rl.RED)
 		}
 
 		rl.EndDrawing()
