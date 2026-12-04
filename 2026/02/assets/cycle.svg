@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Walking the colour cycle on the example rybryb</title>
+  <desc id="d">The waypoints repeat in the order r, o, y, g, b, v. Starting on red, each letter moves forward to the next waypoint of that colour, at least one step. Part 1 walks rybryb in the given order: 6+2+2+2+2+2 = 16. Part 2 first sorts the letters in the order r, v, b, g, y, o, giving rrbbyy: 6+6+4+6+4+6 = 32.</desc>
+  <rect x="1" y="1" width="958" height="418" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="40" y="44" font-size="18" font-weight="700" fill="#e6edf3">Steps forward around the colour cycle</text>
+    <text x="40" y="70" font-size="14" fill="#8b949e">example rybryb · each letter = steps to the next waypoint of that colour (1 to 6, never 0)</text>
+
+    <!-- the cycle -->
+    <g transform="translate(160 250)" font-size="15" font-weight="700" text-anchor="middle" fill="#0d1117">
+      <circle r="100" fill="none" stroke="#30363d" stroke-width="2"/>
+      <path d="M 30 -95 A 100 100 0 0 1 75 -66" fill="none" stroke="#58a6ff" stroke-width="2"/>
+      <path d="M 69 -72 L 77 -64 L 66 -63 Z" fill="#58a6ff"/>
+      <circle cx="0" cy="-100" r="20" fill="#ff7b72"/><text x="0" y="-95">r</text>
+      <circle cx="86.6" cy="-50" r="20" fill="#ffa657"/><text x="86.6" y="-45">o</text>
+      <circle cx="86.6" cy="50" r="20" fill="#f2cc60"/><text x="86.6" y="55">y</text>
+      <circle cx="0" cy="100" r="20" fill="#3fb950"/><text x="0" y="105">g</text>
+      <circle cx="-86.6" cy="50" r="20" fill="#58a6ff"/><text x="-86.6" y="55">b</text>
+      <circle cx="-86.6" cy="-50" r="20" fill="#d2a8ff"/><text x="-86.6" y="-45">v</text>
+      <text x="0" y="-4" font-size="12" font-weight="400" fill="#8b949e">r o y g b v</text>
+      <text x="0" y="14" font-size="12" font-weight="400" fill="#8b949e">then again</text>
+    </g>
+
+    <text x="330" y="116" font-size="15" font-weight="700" fill="#e6edf3">Part 1 · the program as it is</text>
+    <text x="330" y="136" font-size="12" fill="#8b949e">same colour again = a full lap (+6)</text>
+    <circle cx="348" cy="172" r="14" fill="none" stroke="#ff7b72" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="348" y="176" font-size="16" font-weight="700" fill="#ff7b72" text-anchor="middle">r</text>
+    <text x="370" y="176" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="380" y="150" width="44" height="44" rx="8" fill="#ff7b72"/>
+    <text x="402" y="178" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">r</text>
+    <text x="348" y="216" font-size="12" fill="#8b949e" text-anchor="middle">start</text>
+    <text x="402" y="216" font-size="14" fill="#e6edf3" text-anchor="middle">+6</text>
+    <text x="434" y="176" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="444" y="150" width="44" height="44" rx="8" fill="#f2cc60"/>
+    <text x="466" y="178" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">y</text>
+    <text x="466" y="216" font-size="14" fill="#e6edf3" text-anchor="middle">+2</text>
+    <text x="498" y="176" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="508" y="150" width="44" height="44" rx="8" fill="#58a6ff"/>
+    <text x="530" y="178" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">b</text>
+    <text x="530" y="216" font-size="14" fill="#e6edf3" text-anchor="middle">+2</text>
+    <text x="562" y="176" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="572" y="150" width="44" height="44" rx="8" fill="#ff7b72"/>
+    <text x="594" y="178" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">r</text>
+    <text x="594" y="216" font-size="14" fill="#e6edf3" text-anchor="middle">+2</text>
+    <text x="626" y="176" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="636" y="150" width="44" height="44" rx="8" fill="#f2cc60"/>
+    <text x="658" y="178" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">y</text>
+    <text x="658" y="216" font-size="14" fill="#e6edf3" text-anchor="middle">+2</text>
+    <text x="690" y="176" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="700" y="150" width="44" height="44" rx="8" fill="#58a6ff"/>
+    <text x="722" y="178" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">b</text>
+    <text x="722" y="216" font-size="14" fill="#e6edf3" text-anchor="middle">+2</text>
+    <text x="764" y="178" font-size="20" font-weight="700" fill="#f2cc60">= 16</text>
+
+    <text x="330" y="266" font-size="15" font-weight="700" fill="#e6edf3">Part 2 · sorted first</text>
+    <text x="330" y="286" font-size="12" fill="#8b949e">letters ordered r, v, b, g, y, o before walking</text>
+    <circle cx="348" cy="322" r="14" fill="none" stroke="#ff7b72" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="348" y="326" font-size="16" font-weight="700" fill="#ff7b72" text-anchor="middle">r</text>
+    <text x="370" y="326" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="380" y="300" width="44" height="44" rx="8" fill="#ff7b72"/>
+    <text x="402" y="328" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">r</text>
+    <text x="348" y="366" font-size="12" fill="#8b949e" text-anchor="middle">start</text>
+    <text x="402" y="366" font-size="14" fill="#e6edf3" text-anchor="middle">+6</text>
+    <text x="434" y="326" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="444" y="300" width="44" height="44" rx="8" fill="#ff7b72"/>
+    <text x="466" y="328" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">r</text>
+    <text x="466" y="366" font-size="14" fill="#e6edf3" text-anchor="middle">+6</text>
+    <text x="498" y="326" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="508" y="300" width="44" height="44" rx="8" fill="#58a6ff"/>
+    <text x="530" y="328" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">b</text>
+    <text x="530" y="366" font-size="14" fill="#e6edf3" text-anchor="middle">+4</text>
+    <text x="562" y="326" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="572" y="300" width="44" height="44" rx="8" fill="#58a6ff"/>
+    <text x="594" y="328" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">b</text>
+    <text x="594" y="366" font-size="14" fill="#e6edf3" text-anchor="middle">+6</text>
+    <text x="626" y="326" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="636" y="300" width="44" height="44" rx="8" fill="#f2cc60"/>
+    <text x="658" y="328" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">y</text>
+    <text x="658" y="366" font-size="14" fill="#e6edf3" text-anchor="middle">+4</text>
+    <text x="690" y="326" font-size="14" fill="#58a6ff" text-anchor="middle">→</text>
+    <rect x="700" y="300" width="44" height="44" rx="8" fill="#f2cc60"/>
+    <text x="722" y="328" font-size="18" font-weight="700" fill="#0d1117" text-anchor="middle">y</text>
+    <text x="722" y="366" font-size="14" fill="#e6edf3" text-anchor="middle">+6</text>
+    <text x="764" y="328" font-size="20" font-weight="700" fill="#f2cc60">= 32</text>
+  </g>
+</svg>

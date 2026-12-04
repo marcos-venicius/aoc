@@ -17,7 +17,7 @@
 
 | Year | Calendar | Stars | Days | Languages |
 | ---- | -------- | ----: | ---: | --------- |
-| [2026](#2026) | 🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 2 | 1 | C · Python |
+| [2026](#2026) | 🟩🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 6 | 3 | C · MCA · Odin · Python |
 | [2025](#2025) | 🟩🟩🟩🟩🟩🟩🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 16 | 8 | Go · Odin · Python |
 | [2024](#2024) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 30 | 16 | C · C3 · Elixir · Go · Python · Zig |
 | [2023](#2023) | 🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 4 | 2 | MCA · Python |
@@ -29,17 +29,19 @@
 | [2017](#2017) | 🟩🟩🟩🟩🟩🟩⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 12 | 6 | Go · MCA · Python |
 | [2016](#2016) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 20 | 11 | Go · MCA · Python |
 | [2015](#2015) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨⬛⬛⬛⬛⬛⬛⬛⬛ | ⭐ 33 | 17 | Go · MCA · Python · Zig |
-| **Total** | | **⭐ 153** | **79** | |
+| **Total** | | **⭐ 157** | **81** | |
 
 <sub>🟩 both stars · 🟨 one star / in progress · ⬛ not solved yet</sub>
 
 ## 2026
 
-⭐ 2 · 1 days · [↗ adventofcode.com/2026](https://adventofcode.com/2026)
+⭐ 6 · 3 days · [↗ adventofcode.com/2026](https://adventofcode.com/2026)
 
 | Day | Puzzle | Stars | Languages | AoC |
 | --: | ------ | :---: | --------- | :-: |
 | [01](./2026/01) | Dusty Shed | ⭐⭐ | [C](./2026/01/c) · [Python](./2026/01/python) | [↗](https://adventofcode.com/2026/day/1) |
+| [02](./2026/02) | Fulminating Farmland | ⭐⭐ | [MCA](./2026/02/mca) · [Python](./2026/02/python) | [↗](https://adventofcode.com/2026/day/2) |
+| [03](./2026/03) | Foggy Forest | ⭐⭐ | [Odin](./2026/03/odin) · [Python](./2026/03/python) | [↗](https://adventofcode.com/2026/day/3) |
 
 <details>
 <summary><b>2025</b> · ⭐ 16 · 8 days</summary>

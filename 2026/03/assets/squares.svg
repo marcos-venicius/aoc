@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Finding squares of trees in the 5×5 example</title>
+  <desc id="d">Left, part 1: from a tree, every tree to its right at distance d is paired with the cells d rows below both of them; on the example only the square with corners (1,1), (4,1), (1,4) and (4,4) closes. Right, part 2: from a corner a and any other tree b, the corner c is found by turning the vector from b to a by 90 degrees, and d by turning the vector from c to b; the five squares of the example are drawn, four of them tilted.</desc>
+  <rect x="1" y="1" width="958" height="518" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="40" y="44" font-size="18" font-weight="700" fill="#e6edf3">Squares whose four corners are trees</text>
+    <text x="40" y="70" font-size="14" fill="#8b949e">example from odin/test.txt · ● tree (#) · empty cell = ground (.)</text>
+    <line x1="480" y1="100" x2="480" y2="490" stroke="#21262d" stroke-width="2"/>
+    <g>
+      <rect x="112" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="134" cy="154" r="6" fill="#3fb950"/>
+      <rect x="160" y="132" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="208" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="230" cy="154" r="6" fill="#3fb950"/>
+      <rect x="256" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="278" cy="154" r="6" fill="#3fb950"/>
+      <rect x="304" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="326" cy="154" r="6" fill="#3fb950"/>
+      <rect x="112" y="180" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="160" y="180" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="182" cy="202" r="6" fill="#3fb950"/>
+      <rect x="208" y="180" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="230" cy="202" r="6" fill="#3fb950"/>
+      <rect x="256" y="180" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="304" y="180" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="326" cy="202" r="6" fill="#3fb950"/>
+      <rect x="112" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="134" cy="250" r="6" fill="#3fb950"/>
+      <rect x="160" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="182" cy="250" r="6" fill="#3fb950"/>
+      <rect x="208" y="228" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="256" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="278" cy="250" r="6" fill="#3fb950"/>
+      <rect x="304" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="326" cy="250" r="6" fill="#3fb950"/>
+      <rect x="112" y="276" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="160" y="276" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="182" cy="298" r="6" fill="#3fb950"/>
+      <rect x="208" y="276" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="256" y="276" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="278" cy="298" r="6" fill="#3fb950"/>
+      <rect x="304" y="276" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="112" y="324" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="160" y="324" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="182" cy="346" r="6" fill="#3fb950"/>
+      <rect x="208" y="324" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="230" cy="346" r="6" fill="#3fb950"/>
+      <rect x="256" y="324" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="304" y="324" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="326" cy="346" r="6" fill="#3fb950"/>
+      <text x="134" y="122" font-size="11" fill="#8b949e" text-anchor="middle">0</text>
+      <text x="100" y="158" font-size="11" fill="#8b949e" text-anchor="end">0</text>
+      <text x="182" y="122" font-size="11" fill="#8b949e" text-anchor="middle">1</text>
+      <text x="100" y="206" font-size="11" fill="#8b949e" text-anchor="end">1</text>
+      <text x="230" y="122" font-size="11" fill="#8b949e" text-anchor="middle">2</text>
+      <text x="100" y="254" font-size="11" fill="#8b949e" text-anchor="end">2</text>
+      <text x="278" y="122" font-size="11" fill="#8b949e" text-anchor="middle">3</text>
+      <text x="100" y="302" font-size="11" fill="#8b949e" text-anchor="end">3</text>
+      <text x="326" y="122" font-size="11" fill="#8b949e" text-anchor="middle">4</text>
+      <text x="100" y="350" font-size="11" fill="#8b949e" text-anchor="end">4</text>
+      <path d="M 182 202 L 326 202 L 326 346 L 182 346 Z" fill="none" stroke="#3fb950" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <line x1="192" y1="202" x2="312" y2="202" stroke="#58a6ff" stroke-width="3"/>
+      <path d="M 316 202 l -10 -6 l 0 12 Z" fill="#58a6ff"/>
+      <line x1="182" y1="212" x2="182" y2="332" stroke="#58a6ff" stroke-width="3"/>
+      <path d="M 182 336 l -6 -10 l 12 0 Z" fill="#58a6ff"/>
+      <circle cx="182" cy="202" r="12" fill="none" stroke="#f2cc60" stroke-width="3"/>
+      <circle cx="326" cy="346" r="12" fill="none" stroke="#3fb950" stroke-width="3"/>
+      <text x="254" y="188" font-size="13" fill="#58a6ff" text-anchor="middle">d = 3</text>
+    </g>
+    <g>
+      <rect x="592" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="614" cy="154" r="6" fill="#3fb950"/>
+      <rect x="640" y="132" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="688" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="710" cy="154" r="6" fill="#3fb950"/>
+      <rect x="736" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="758" cy="154" r="6" fill="#3fb950"/>
+      <rect x="784" y="132" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="806" cy="154" r="6" fill="#3fb950"/>
+      <rect x="592" y="180" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="640" y="180" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="662" cy="202" r="6" fill="#3fb950"/>
+      <rect x="688" y="180" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="710" cy="202" r="6" fill="#3fb950"/>
+      <rect x="736" y="180" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="784" y="180" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="806" cy="202" r="6" fill="#3fb950"/>
+      <rect x="592" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="614" cy="250" r="6" fill="#3fb950"/>
+      <rect x="640" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="662" cy="250" r="6" fill="#3fb950"/>
+      <rect x="688" y="228" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="736" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="758" cy="250" r="6" fill="#3fb950"/>
+      <rect x="784" y="228" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="806" cy="250" r="6" fill="#3fb950"/>
+      <rect x="592" y="276" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="640" y="276" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="662" cy="298" r="6" fill="#3fb950"/>
+      <rect x="688" y="276" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="736" y="276" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="758" cy="298" r="6" fill="#3fb950"/>
+      <rect x="784" y="276" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="592" y="324" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="640" y="324" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="662" cy="346" r="6" fill="#3fb950"/>
+      <rect x="688" y="324" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="710" cy="346" r="6" fill="#3fb950"/>
+      <rect x="736" y="324" width="44" height="44" rx="6" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+      <rect x="784" y="324" width="44" height="44" rx="6" fill="#12261a" stroke="#238636" stroke-width="1"/><circle cx="806" cy="346" r="6" fill="#3fb950"/>
+      <text x="614" y="122" font-size="11" fill="#8b949e" text-anchor="middle">0</text>
+      <text x="580" y="158" font-size="11" fill="#8b949e" text-anchor="end">0</text>
+      <text x="662" y="122" font-size="11" fill="#8b949e" text-anchor="middle">1</text>
+      <text x="580" y="206" font-size="11" fill="#8b949e" text-anchor="end">1</text>
+      <text x="710" y="122" font-size="11" fill="#8b949e" text-anchor="middle">2</text>
+      <text x="580" y="254" font-size="11" fill="#8b949e" text-anchor="end">2</text>
+      <text x="758" y="122" font-size="11" fill="#8b949e" text-anchor="middle">3</text>
+      <text x="580" y="302" font-size="11" fill="#8b949e" text-anchor="end">3</text>
+      <text x="806" y="122" font-size="11" fill="#8b949e" text-anchor="middle">4</text>
+      <text x="580" y="350" font-size="11" fill="#8b949e" text-anchor="end">4</text>
+      <path d="M 662 202 L 806 202 L 806 346 L 662 346 Z" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 614 250 L 710 154 L 806 250 L 710 346 Z" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 614 250 L 710 202 L 758 298 L 662 346 Z" fill="none" stroke="#d2a8ff" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 710 154 L 806 202 L 758 298 L 662 250 Z" fill="none" stroke="#f2cc60" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 758 154 L 806 202 L 758 250 L 710 202 Z" fill="none" stroke="#e6edf3" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="710" y="140" font-size="14" font-weight="700" fill="#f2cc60" text-anchor="middle">a</text>
+      <text x="822" y="194" font-size="14" font-weight="700" fill="#f2cc60" text-anchor="middle">b</text>
+      <text x="772" y="314" font-size="14" font-weight="700" fill="#f2cc60" text-anchor="middle">c</text>
+      <text x="646" y="242" font-size="14" font-weight="700" fill="#f2cc60" text-anchor="middle">d</text>
+    </g>
+    <g font-size="13">
+      <text x="40" y="400" font-size="15" font-weight="700" fill="#e6edf3">Part 1 · right, then down</text>
+      <text x="40" y="424" fill="#8b949e">from each tree, every tree to its right at</text>
+      <text x="40" y="444" fill="#8b949e">distance d, then check the two cells d rows</text>
+      <text x="40" y="464" fill="#8b949e">below: (x, y+d) and (x+d, y+d)</text>
+      <text x="40" y="488" fill="#3fb950">only grid-aligned squares · 1 on the example</text>
+
+      <text x="520" y="400" font-size="15" font-weight="700" fill="#e6edf3">Part 2 · turn 90° to close the square</text>
+      <text x="520" y="424" fill="#8b949e">from corner a, try every other tree b:</text>
+      <text x="520" y="444" fill="#f2cc60">c = b + (a−b) turned 90° · d = c + (b−c) turned 90°</text>
+      <text x="520" y="464" fill="#8b949e">kept if c and d are trees; a sorted key dedupes</text>
+      <text x="520" y="488" fill="#58a6ff">tilted squares count too · 5 on the example</text>
+    </g>
+  </g>
+</svg>

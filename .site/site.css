@@ -246,6 +246,7 @@ main { flex: 1; padding-top: 24px; padding-bottom: 40px; }
 .note { max-width: 78ch; }
 .note h2, .note h3, .note h4 { font-family: var(--term); font-weight: 400; color: var(--hi); font-size: 26px; margin: 14px 0 6px; }
 .note img { max-width: 100%; border: 1px solid var(--line); filter: grayscale(.3) contrast(1.1); }
+.note video { display: block; max-width: 100%; margin: 8px 0; border: 1px solid var(--line); background: #000; }
 .note code { color: var(--amber); }
 .note + .note { border-top: 1px dashed var(--line); margin-top: 14px; }
 .note hr { border: 0; border-top: 1px dashed var(--line); margin: 18px 0; }

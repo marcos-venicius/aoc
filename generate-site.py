@@ -49,6 +49,8 @@ EXT_TO_LANG = {'.py': 'python', '.go': 'go', '.mca': 'mca', '.c': 'c', '.h': 'c'
 SKIP_FILES = {'go.sum', '.gitignore'}
 SKIP_EXTS = {'.txt', '.sum', '.o', '.so', '.a', '.dump', '.swp'}
 IMAGE_EXTS = {'.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp'}
+VIDEO_EXTS = {'.webm', '.mp4'}
+MEDIA_EXTS = IMAGE_EXTS | VIDEO_EXTS  # copied as-is into the site
 NOTE_EXTS = {'.md'}
 
 
@@ -174,7 +176,7 @@ def collect():
         day = days.setdefault((year, dd), Day(year, dd))
         day.date, day.updated = dates.get(day.key, (None, None))
 
-        if ext in IMAGE_EXTS:
+        if ext in MEDIA_EXTS:
             day.images.append(path)
             continue
         if base in SKIP_FILES or ext in SKIP_EXTS:
@@ -424,6 +426,15 @@ def html_tag(m, resolve):
     return f'<{name}{"".join(" " + k for k in kept)}>'
 
 
+def md_link(m, resolve):
+    text, url = m.group(1), resolve(m.group(2))
+    if os.path.splitext(url.split('?')[0].split('#')[0])[1].lower() in VIDEO_EXTS:
+        # a link to a video file is shown as a player, with the link kept below it
+        return (f'<video src="{url}" controls muted loop playsinline preload="metadata"></video>'
+                f'<br><a href="{url}">{text}</a>')
+    return f'<a href="{url}">{text}</a>'
+
+
 def md_inline(s, resolve):
     keep_list = []
 
@@ -439,8 +450,7 @@ def md_inline(s, resolve):
     s = esc(s)
     s = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;|\s+"[^"]*")?\)',
                lambda m: f'<img src="{resolve(m.group(2))}" alt="{m.group(1)}" loading="lazy">', s)
-    s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',
-               lambda m: f'<a href="{resolve(m.group(2))}">{m.group(1)}</a>', s)
+    s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: md_link(m, resolve), s)
     s = re.sub(r'(?<!["=>])\b(https?://[^\s<]+)', r'<a href="\1">\1</a>', s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
