@@ -4,7 +4,10 @@ import sys
 
 INPUT = './test.txt' if (TEST := 'run' not in sys.argv) else './input.txt'
 
-barcodes = open(INPUT, 'r').read().strip().splitlines()
+data = open(INPUT, 'r').read().strip()
+
+barcodes = data.splitlines()
+big_barcode = data.replace('\n', '')
 
 def minimum_instructions(barcode):
     for k in range(1, len(barcode) + 1):
@@ -28,4 +31,4 @@ def minimum_instructions(barcode):
     raise Exception("what's going on?")
 
 print('P1:', sum(minimum_instructions(barcode) for barcode in barcodes))
-print('P2:', None)
+print('P2:', minimum_instructions(big_barcode))
