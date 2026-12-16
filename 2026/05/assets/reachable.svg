@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d">
+  <title id="t">Part 2: breadth-first search over display values with a 4-digit limit</title>
+  <desc id="d">Starting from 0, every button is pressed once on every value found so far. New values are added to the queue; values already seen are skipped. Results with more than 4 digits leave the display unchanged.</desc>
+  <rect x="1" y="1" width="958" height="478" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="40" y="44" font-size="18" font-weight="700" fill="#e6edf3">Every value the display can reach</text>
+    <text x="40" y="70" font-size="14" fill="#8b949e">BFS from 0 · one press per edge · Engine(max_digits=4) · first layers on the example</text>
+
+    <g font-size="13" fill="#8b949e" text-anchor="middle">
+      <text x="100" y="92">start</text>
+      <text x="290" y="92">layer 1</text>
+      <text x="520" y="92">layer 2</text>
+      <text x="790" y="92">from 4 …</text>
+    </g>
+
+    <!-- edges -->
+    <g stroke="#58a6ff" stroke-width="2" fill="none">
+      <path d="M130 200H262"/>
+      <path d="M318 194L498 128"/>
+      <path d="M318 198L498 180"/>
+      <path d="M318 202L498 232"/>
+      <path d="M318 206L498 286"/>
+      <path d="M542 232L768 162"/>
+      <path d="M542 234L768 222"/>
+      <path d="M542 236L768 282"/>
+    </g>
+    <g font-size="12" fill="#58a6ff">
+      <text x="160" y="192">[9]</text>
+      <text x="420" y="144">[9]</text>
+      <text x="440" y="180">[*9]</text>
+      <text x="440" y="214">[/2]</text>
+      <text x="430" y="278">[oct]</text>
+      <text x="690" y="176">[9]</text>
+      <text x="700" y="218">[*9]</text>
+      <text x="700" y="280">[/2]</text>
+    </g>
+
+    <!-- nodes -->
+    <g font-size="16" text-anchor="middle">
+      <circle cx="100" cy="200" r="28" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="100" y="206" fill="#e6edf3">0</text>
+      <circle cx="290" cy="200" r="28" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="290" y="206" fill="#e6edf3">9</text>
+      <circle cx="520" cy="126" r="22" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="520" y="132" fill="#e6edf3">99</text>
+      <circle cx="520" cy="180" r="22" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="520" y="186" fill="#e6edf3">81</text>
+      <circle cx="520" cy="234" r="22" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="520" y="240" fill="#e6edf3">4</text>
+      <circle cx="520" cy="288" r="22" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="520" y="294" fill="#e6edf3">11</text>
+      <circle cx="790" cy="160" r="22" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="790" y="166" fill="#e6edf3">49</text>
+      <circle cx="790" cy="222" r="22" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="790" y="228" fill="#e6edf3">36</text>
+      <circle cx="790" cy="284" r="22" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+      <text x="790" y="290" fill="#e6edf3">2</text>
+    </g>
+    <g font-size="12" fill="#8b949e">
+      <text x="60" y="266">9 → [1-&gt;9] = 9, [bksp] = 0</text>
+      <text x="60" y="282">already visited: skipped</text>
+      <text x="720" y="328">4 → [1-&gt;9], [oct] = 4</text>
+      <text x="720" y="344">[bksp] = 0: skipped</text>
+    </g>
+
+    <!-- the cap -->
+    <line x1="40" y1="364" x2="920" y2="364" stroke="#21262d"/>
+    <text x="40" y="394" font-size="15" font-weight="700" fill="#e6edf3">The 4-digit limit keeps the search finite</text>
+    <g font-size="14">
+      <text x="40" y="424" fill="#e6edf3">9999</text>
+      <text x="100" y="424" fill="#58a6ff">[*9]</text>
+      <text x="150" y="424" fill="#ff7b72">→ 89991 has 5 digits</text>
+      <text x="350" y="424" fill="#3fb950">→ the display stays 9999</text>
+      <text x="40" y="452" fill="#e6edf3">9999</text>
+      <text x="100" y="452" fill="#58a6ff">[9]</text>
+      <text x="150" y="452" fill="#ff7b72">→ a 5th digit</text>
+      <text x="350" y="452" fill="#3fb950">→ the press is ignored</text>
+      <text x="640" y="438" fill="#f2cc60">answer = sum(visited)</text>
+    </g>
+  </g>
+</svg>

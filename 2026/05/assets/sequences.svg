@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Part 1: one press sequence on the example buttons</title>
+  <desc id="d">The display starts at 0. Pressing 9, *9, oct and 1-&gt;9 gives 9, 81, 121 and 929. Part 1 runs every sequence of 1 to 3 presses and sums the distinct results.</desc>
+  <rect x="1" y="1" width="958" height="398" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="40" y="44" font-size="18" font-weight="700" fill="#e6edf3">The display, one button at a time</text>
+    <text x="40" y="70" font-size="14" fill="#8b949e">example buttons: [9] [*9] [/2] [1-&gt;9] [oct] [bksp] · the display is a list of digit characters</text>
+
+    <!-- displays -->
+    <g font-size="22" text-anchor="end">
+      <rect x="40"  y="110" width="120" height="48" rx="8" fill="#161b22" stroke="#30363d"/>
+      <text x="146" y="142" fill="#8b949e">0</text>
+      <rect x="250" y="110" width="120" height="48" rx="8" fill="#161b22" stroke="#30363d"/>
+      <text x="356" y="142" fill="#e6edf3">9</text>
+      <rect x="460" y="110" width="120" height="48" rx="8" fill="#161b22" stroke="#30363d"/>
+      <text x="566" y="142" fill="#e6edf3">81</text>
+      <rect x="670" y="110" width="120" height="48" rx="8" fill="#161b22" stroke="#30363d"/>
+      <text x="776" y="142" fill="#e6edf3">121</text>
+    </g>
+    <rect x="820" y="110" width="110" height="48" rx="8" fill="#161b22" stroke="#f2cc60" stroke-width="2"/>
+    <text x="916" y="142" font-size="22" fill="#f2cc60" text-anchor="end">929</text>
+
+    <!-- arrows with buttons -->
+    <g stroke="#58a6ff" stroke-width="2" fill="none">
+      <path d="M164 134H244"/><path d="M236 128l8 6-8 6"/>
+      <path d="M374 134H454"/><path d="M446 128l8 6-8 6"/>
+      <path d="M584 134H664"/><path d="M656 128l8 6-8 6"/>
+      <path d="M794 134H814"/><path d="M806 128l8 6-8 6"/>
+    </g>
+    <g font-size="14" text-anchor="middle" fill="#58a6ff">
+      <text x="204" y="104">[9]</text>
+      <text x="414" y="104">[*9]</text>
+      <text x="624" y="104">[oct]</text>
+      <text x="804" y="190">[1-&gt;9]</text>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#8b949e">
+      <text x="204" y="182">0 is "empty":</text>
+      <text x="204" y="198">the digit replaces it</text>
+      <text x="414" y="182">9 × 9</text>
+      <text x="624" y="182">81 in base 8</text>
+      <text x="624" y="198">is 121</text>
+      <text x="804" y="210">every 1 → 9</text>
+    </g>
+
+    <!-- part 1 enumeration -->
+    <line x1="40" y1="238" x2="920" y2="238" stroke="#21262d"/>
+    <text x="40" y="270" font-size="15" font-weight="700" fill="#e6edf3">Part 1: every sequence of 1, 2 or 3 presses (repeats allowed)</text>
+    <g font-size="14">
+      <text x="40"  y="304" fill="#8b949e">r = 1</text><text x="110" y="304" fill="#e6edf3">6 sequences</text>
+      <text x="40"  y="330" fill="#8b949e">r = 2</text><text x="110" y="330" fill="#e6edf3">36 sequences</text>
+      <text x="40"  y="356" fill="#8b949e">r = 3</text><text x="110" y="356" fill="#e6edf3">216 sequences</text>
+    </g>
+    <path d="M250 292v68" stroke="#30363d" stroke-width="2"/>
+    <g font-size="14">
+      <text x="280" y="304" fill="#58a6ff">each one runs on a fresh Engine() starting at 0</text>
+      <text x="280" y="330" fill="#3fb950">the results go into a set, so repeated values count once</text>
+      <text x="280" y="356" fill="#f2cc60">answer = sum of that set</text>
+    </g>
+  </g>
+</svg>
