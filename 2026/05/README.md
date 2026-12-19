@@ -55,7 +55,7 @@ The digit limit is what makes the search end: when an operation would produce mo
 
 | Language | Highlights |
 | -------- | ---------- |
-| [Python](./main.py) | `Op` parses each token by its shape (`isnumeric`, `*`, `/`, `oct`, `bksp`, otherwise `a->b`). `Engine` stores the display as a list of characters, so `REPLACE` swaps digits in place and `BKSP` slices off the last one. `OCT` uses the format spec `f'{n:o}'`. Part 1 brute-forces all 1–3 press sequences with `itertools.product`; part 2 is a BFS with a `list` queue and a 4-digit `Engine`. |
+| [Python](./python) | `Op` parses each token by its shape (`isnumeric`, `*`, `/`, `oct`, `bksp`, otherwise `a->b`). `Engine` stores the display as a list of characters, so `REPLACE` swaps digits in place and `BKSP` slices off the last one. `OCT` uses the format spec `f'{n:o}'`. Part 1 brute-forces all 1–3 press sequences with `itertools.product`; part 2 is a BFS with a `list` queue and a 4-digit `Engine`. |
 
 ```python
 # part 1: every sequence of 1 to 3 presses, distinct results summed
@@ -73,9 +73,9 @@ With `b` buttons and `V` reachable values (at most `10⁴`, because of the 4-dig
 
 ## ▶️ Running
 
-`main.py` reads `./test.txt` from the current directory, or `./input.txt` when `run` is passed as an argument.
+`python/main.py` reads `./test.txt` from the current directory, or `./input.txt` when `run` is passed as an argument.
 
 ```bash
-python3 main.py        # example (test.txt)
-python3 main.py run    # real input (input.txt)
+cd python && python3 main.py        # example (test.txt)
+cd python && python3 main.py run    # real input (input.txt)
 ```

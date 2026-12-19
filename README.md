@@ -42,8 +42,8 @@
 | [01](./2026/01) | Dusty Shed | ⭐⭐ | [C](./2026/01/c) · [Python](./2026/01/python) | [↗](https://adventofcode.com/2026/day/1) |
 | [02](./2026/02) | Fulminating Farmland | ⭐⭐ | [MCA](./2026/02/mca) · [Python](./2026/02/python) | [↗](https://adventofcode.com/2026/day/2) |
 | [03](./2026/03) | Foggy Forest | ⭐⭐ | [Odin](./2026/03/odin) · [Python](./2026/03/python) | [↗](https://adventofcode.com/2026/day/3) |
-| [04](./2026/04) | Perilous Pier | ⭐⭐ | Python | [↗](https://adventofcode.com/2026/day/4) |
-| [05](./2026/05) | Rhythmic Factory | ⭐⭐ | Python | [↗](https://adventofcode.com/2026/day/5) |
+| [04](./2026/04) | Perilous Pier | ⭐⭐ | [Python](./2026/04/python) | [↗](https://adventofcode.com/2026/day/4) |
+| [05](./2026/05) | Rhythmic Factory | ⭐⭐ | [Python](./2026/05/python) | [↗](https://adventofcode.com/2026/day/5) |
 
 <details>
 <summary><b>2025</b> · ⭐ 16 · 8 days</summary>

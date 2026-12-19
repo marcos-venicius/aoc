@@ -38,7 +38,7 @@ two colours, and `k = 4` is the first length where every slot agrees:
 
 | Language | Highlights |
 | -------- | ---------- |
-| [Python](./main.py) | A single function shared by both parts: an outer loop over `k`, a `slots` list of size `k` filled lazily, and an early `break` on the first conflicting colour. If no `k` were ever valid it would raise an exception. |
+| [Python](./python) | A single function shared by both parts: an outer loop over `k`, a `slots` list of size `k` filled lazily, and an early `break` on the first conflicting colour. If no `k` were ever valid it would raise an exception. |
 
 ```python
 slot = i % k
@@ -61,9 +61,9 @@ With `n` the length of a barcode and `k` the length found:
 
 ## ▶️ Running
 
-`main.py` reads `./test.txt` from the current directory, or `./input.txt` when `run` is passed as an argument.
+`python/main.py` reads `./test.txt` from the current directory, or `./input.txt` when `run` is passed as an argument.
 
 ```bash
-python3 main.py        # example (test.txt)
-python3 main.py run    # real input (input.txt)
+cd python && python3 main.py        # example (test.txt)
+cd python && python3 main.py run    # real input (input.txt)
 ```

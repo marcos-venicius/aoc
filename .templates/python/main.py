@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 
-import sys
+from lib import aoc_read_file_as_lines, aoc_is_test_mode, aoc_remove_empty_lines
 
-INPUT = './test.txt' if (TEST := 'run' not in sys.argv) else './input.txt'
+if aoc_is_test_mode():
+    print('MODE: TEST\n\n')
 
-data = open(INPUT, 'r').read().strip()
+lines = aoc_remove_empty_lines(aoc_read_file_as_lines())
 
-print(data)
+print(lines)
 
 print('P1:', None)
 print('P2:', None)
